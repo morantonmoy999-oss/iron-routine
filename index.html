@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101712">
+<meta name="description" content="IRON ROUTINE — an offline-first home strength and muscle-gain training companion.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>IRON ROUTINE</title>
+<style>
+:root{color-scheme:dark;--bg:#0b100d;--surface:#121b16;--surface2:#19251e;--surface3:#223229;--line:#2b3b31;--text:#edf5ee;--muted:#9caf9f;--green:#b6ef77;--green2:#d8ffad;--orange:#ffbd75;--red:#ff8585;--radius:18px;--shadow:0 12px 35px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#19271e 0,#0b100d 45%);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1080px;margin:auto;padding:env(safe-area-inset-top) 14px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:#14200f;display:grid;place-items:center;font-weight:950;font-size:22px;box-shadow:0 5px 22px #b6ef7733}.brand strong{letter-spacing:1.5px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.7px}.header-actions{display:flex;gap:8px}.iconbtn,.btn{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:10px 12px}.btn.primary{background:var(--green);color:#15200f;border-color:var(--green);font-weight:800}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{background:linear-gradient(135deg,#263b2b,#17251c 62%,#202b20);border:1px solid #405c3e;border-radius:24px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}.eyebrow{color:var(--green2);font-size:11px;letter-spacing:1.8px;font-weight:800}.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.03;margin:8px 0}.hero p{color:#c0d1c0;margin:8px 0 16px;max-width:570px}.hero-row{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.hero-stat{font-size:30px;font-weight:850;line-height:1}.hero-stat small{font-size:11px;color:var(--muted);display:block;font-weight:600;margin-top:5px}.progress{height:8px;background:#ffffff1c;border-radius:99px;overflow:hidden;margin:12px 0 7px}.progress>i{height:100%;display:block;background:var(--green);border-radius:99px;width:0;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px}.stat span{font-size:11px;color:var(--muted);display:block}.stat b{font-size:22px;display:block;margin-top:3px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px;gap:10px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted)}.tiny{font-size:12px}.pill{font-size:10px;letter-spacing:.8px;font-weight:800;border:1px solid #4a6647;color:var(--green2);padding:4px 8px;border-radius:99px;white-space:nowrap}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}.tabs button{border:1px solid var(--line);background:var(--surface);padding:10px 14px;border-radius:99px;white-space:nowrap;color:var(--muted);font-weight:700;font-size:13px}.tabs button.active{background:var(--green);border-color:var(--green);color:#15200f}
+.view{display:none}.view.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.split{display:grid;grid-template-columns:1.25fr .75fr;gap:12px}.daystrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{border:1px solid var(--line);border-radius:11px;background:var(--surface2);padding:8px 2px;text-align:center;font-size:12px}.day b{display:block;font-size:15px}.day.selected{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.day.done{background:#243c27;color:var(--green2)}.day.today{outline:1px solid #8da77d}
+.workout-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.workout-head h2{font-size:22px;margin:3px 0}.exercise{padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise-top{display:flex;gap:11px;align-items:flex-start}.check{appearance:none;width:22px;height:22px;border:1.5px solid #647768;border-radius:7px;background:#0d140f;flex:none;margin:1px 0 0;display:grid;place-items:center}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:"✓";color:#14200f;font-weight:950}.exercise-main{flex:1;min-width:0}.exercise-title{font-weight:800}.exercise-meta{font-size:12px;color:var(--muted);margin-top:3px}.exercise-note{font-size:12px;color:#c1d1c2;margin-top:6px}.set-controls{display:flex;align-items:center;gap:7px;margin:10px 0 0 33px;flex-wrap:wrap}.set-chip{font-size:11px;border:1px solid var(--line);background:var(--surface2);padding:5px 8px;border-radius:8px}.set-chip.done{background:#263d29;border-color:#58764b;color:var(--green2)}.exercise-actions{display:flex;gap:7px;margin:9px 0 0 33px}.textbtn{border:0;background:transparent;color:var(--green2);padding:2px 0;font-size:12px;font-weight:700}
+.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{background:#0c130e;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;min-width:0;width:100%}input:focus,select:focus{outline:1px solid var(--green)}.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.timer{font-size:40px;font-weight:850;font-variant-numeric:tabular-nums;text-align:center;margin:6px}.timer-actions{display:flex;justify-content:center;gap:8px}.foodrow,.habitrow,.historyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.foodrow:last-child,.habitrow:last-child,.historyrow:last-child{border:0}.foodrow input[type=checkbox],.habitrow input{width:19px;height:19px;accent-color:var(--green)}.mealname{font-weight:700}.macro{font-size:12px;color:var(--muted)}.chart{width:100%;height:180px;display:block}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.notice{border-left:3px solid var(--orange);background:#33271966;padding:11px 13px;border-radius:0 10px 10px 0;font-size:12px;color:#e6c79e}.good{color:var(--green2)}.bottomnav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b100df0;border-top:1px solid var(--line);backdrop-filter:blur(16px);display:flex;justify-content:center}.bottomnav .inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.navitem{border:0;background:transparent;color:var(--muted);padding:7px 2px;border-radius:12px;font-size:10px;font-weight:700}.navitem span{display:block;font-size:19px;margin-bottom:2px}.navitem.active{color:var(--green2);background:#1c2a20}
+.modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:end;justify-content:center;padding:12px}.modal.open{display:flex}.modalbox{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px}.modalbox h2{margin:0 0 10px}.close-row{display:flex;justify-content:space-between;align-items:center}.toast{position:fixed;z-index:30;left:50%;bottom:95px;transform:translateX(-50%);background:#e3f5d6;color:#14200f;padding:10px 15px;border-radius:99px;font-weight:800;font-size:12px;display:none;box-shadow:var(--shadow)}
+@media(max-width:650px){.app{padding-left:12px;padding-right:12px}.split,.grid2{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:19px}.hero{padding:17px}.day{font-size:10px}.day b{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">IR</div><div><strong>IRON ROUTINE</strong><small>BUILD THE BASE. REPEAT.</small></div></div>
+ <div class="header-actions"><button class="iconbtn" id="installBtn" title="Install app" hidden>＋</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">YOUR TRAINING BLOCK</div>
+ <h1 id="heroTitle">Day 1. Start steady.</h1>
+ <p id="heroDesc">Four focused strength sessions each week. Track every set, recover properly and build gradually.</p>
+ <div class="hero-row"><div><div class="hero-stat" id="heroProgress">0%<small>21-day plan completed</small></div></div><button class="btn primary" id="continueBtn">Open today's session →</button></div>
+ <div class="progress"><i id="mainProgress"></i></div>
+ <div class="tiny muted" id="progressCaption">0 of 21 days completed</div>
+</section>
+
+<div class="stats">
+ <div class="stat"><span>TRAINING DAYS</span><b id="statWorkouts">0 / 12</b></div>
+ <div class="stat"><span>CURRENT STREAK</span><b id="statStreak">0 days</b></div>
+ <div class="stat"><span>BODY WEIGHT</span><b id="statWeight">54.0 kg</b></div>
+</div>
+
+<nav class="tabs" id="tabs">
+ <button class="active" data-view="home">Overview</button><button data-view="workout">Workout</button><button data-view="nutrition">Nutrition</button><button data-view="progress">Progress</button><button data-view="learn">Guide</button>
+</nav>
+
+<section class="view active" id="view-home">
+ <div class="section-head"><h2>21-day calendar</h2><span class="tiny muted">Tap a day to view it</span></div>
+ <div class="card"><div class="daystrip" id="calendar"></div></div>
+ <div class="split">
+  <div class="card">
+   <div class="workout-head"><div><div class="eyebrow" id="todayKicker">TODAY'S PLAN</div><h2 id="homeWorkoutTitle">Upper A</h2><div class="tiny muted" id="homeWorkoutMeta">Strength · 35–45 min</div></div><span class="pill" id="homeWorkoutBadge">STRENGTH</span></div>
+   <p class="muted tiny" id="homeWorkoutDesc"></p><button class="btn primary" style="width:100%" id="homeOpenWorkout">View session</button>
+  </div>
+  <div class="card"><div class="eyebrow">TODAY'S HABITS</div><h2 style="margin:5px 0 8px">Recovery counts.</h2><div id="homeHabits"></div></div>
+ </div>
+ <div class="section-head"><h2>Recent activity</h2><span class="tiny muted">Your saved history</span></div>
+ <div class="card" id="recentActivity"></div>
+</section>
+
+<section class="view" id="view-workout">
+ <div class="section-head"><h2>Training calendar</h2><span class="tiny muted">21-day starter block</span></div>
+ <div class="card"><div class="daystrip" id="workoutCalendar"></div></div>
+ <div class="card" style="margin-top:12px">
+  <div class="workout-head"><div><div class="eyebrow" id="sessionDay">DAY 1</div><h2 id="sessionTitle">Upper A</h2><div class="tiny muted" id="sessionMeta"></div></div><span class="pill" id="sessionBadge">STRENGTH</span></div>
+  <p class="muted tiny" id="sessionDesc"></p>
+  <div class="notice" id="sessionNotice">Warm up for 5–8 minutes. Work with controlled technique and stop with 1–3 good reps left.</div>
+  <div id="exerciseList"></div>
+  <div class="progress"><i id="sessionProgress"></i></div>
+  <div class="row" style="display:flex;justify-content:space-between;align-items:center"><span class="tiny muted" id="sessionCount">0 / 0 exercises completed</span><button class="btn primary" id="completeDayBtn">Complete session</button></div>
+ </div>
+ <div class="grid2" style="margin-top:12px">
+  <div class="card"><div class="eyebrow">REST TIMER</div><div class="timer" id="timerDisplay">01:30</div><div class="timer-actions"><button class="btn small" data-timer="60">60s</button><button class="btn small" data-timer="90">90s</button><button class="btn small" data-timer="120">120s</button></div><div class="timer-actions" style="margin-top:9px"><button class="btn primary" id="timerStart">Start</button><button class="btn" id="timerReset">Reset</button></div></div>
+  <div class="card"><div class="eyebrow">SESSION NOTES</div><div class="field"><label for="sessionNotes">How did it feel? Any pain, difficulty or load used?</label><textarea id="sessionNotes" rows="4" placeholder="Example: backpack 5 kg, last set felt hard..."></textarea></div><button class="btn" id="saveNotes">Save notes</button></div>
+ </div>
+</section>
+
+<section class="view" id="view-nutrition">
+ <div class="section-head"><h2>Fuel your training</h2><span class="tiny muted">Daily target guide</span></div>
+ <div class="grid2">
+  <div class="card"><div class="eyebrow">PROTEIN TARGET</div><div class="hero-stat" style="margin:8px 0" id="proteinTarget">86–108 g</div><div class="tiny muted">Based on approximately 1.6–2.0 g/kg at 54 kg.</div></div>
+  <div class="card"><div class="eyebrow">CALORIE APPROACH</div><h2 style="margin:8px 0">Small surplus</h2><div class="tiny muted">Eat slightly above maintenance. Adjust from your 2-week weight trend, not guesswork.</div></div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <div class="row" style="display:flex;justify-content:space-between"><h2 style="margin:0">Food checklist</h2><span class="tiny muted" id="foodCount">0 items</span></div>
+  <p class="tiny muted">Tick what you actually ate today. These are examples, not compulsory foods.</p>
+  <div id="foodList"></div>
+  <div class="progress"><i id="foodProgress"></i></div>
+  <div class="tiny muted" id="foodCaption">Food checklist progress</div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h2>Affordable protein options</h2>
+  <div class="historyrow"><span>2 eggs</span><b>~12–13 g</b></div>
+  <div class="historyrow"><span>250 ml milk</span><b>~8 g</b></div>
+  <div class="historyrow"><span>50 g dry soya chunks</span><b>~25–26 g</b></div>
+  <div class="historyrow"><span>1 cup cooked dal</span><b>~7–9 g</b></div>
+  <div class="historyrow"><span>100 g paneer</span><b>~18–20 g</b></div>
+  <p class="tiny muted">Values vary by brand, preparation and portion size. Combine varied foods across the day.</p>
+ </div>
+</section>
+
+<section class="view" id="view-progress">
+ <div class="section-head"><h2>Progress & records</h2><span class="tiny muted">Use weekly averages</span></div>
+ <div class="card">
+  <h2>Weekly check-in</h2>
+  <div class="inline-fields">
+   <div class="field"><label for="logWeight">Weight (kg)</label><input id="logWeight" type="number" step=".1" min="30" max="200" placeholder="54.0"></div>
+   <div class="field"><label for="logPushups">Max clean push-ups</label><input id="logPushups" type="number" min="0" max="100" placeholder="10"></div>
+  </div>
+  <div class="inline-fields">
+   <div class="field"><label for="logWaist">Waist (cm, optional)</label><input id="logWaist" type="number" step=".5" min="30" max="200" placeholder="—"></div>
+   <div class="field"><label for="logDate">Check-in date</label><input id="logDate" type="date"></div>
+  </div>
+  <button class="btn primary" id="saveCheckin" style="width:100%">Save check-in</button>
+ </div>
+ <div class="card" style="margin-top:12px"><h2>Body weight trend</h2><canvas class="chart" id="weightChart" width="700" height="220"></canvas><div class="tiny muted" id="chartCaption">Add check-ins to see your trend.</div></div>
+ <div class="card" style="margin-top:12px"><h2>Check-in history</h2><div id="checkinHistory" class="empty">No check-ins saved yet.</div></div>
+ <div class="card" style="margin-top:12px"><h2>Training records</h2><div id="trainingHistory"></div></div>
+ <div class="card" style="margin-top:12px"><h2>Data backup</h2><p class="tiny muted">Your data is stored on this device/browser. Export a backup before changing phones or clearing browser data.</p><div class="inline-fields"><button class="btn" id="exportData">Export backup</button><button class="btn" id="importBtn">Import backup</button></div><input type="file" id="importFile" accept="application/json" hidden></div>
+</section>
+
+<section class="view" id="view-learn">
+ <div class="section-head"><h2>Training guide</h2><span class="tiny muted">Read before loading up</span></div>
+ <div class="card"><h2>How the 3 weeks progress</h2>
+  <div class="historyrow"><span><b>Week 1 · Learn</b><div class="tiny muted">Use the low end of each rep range. Find clean technique.</div></span><span class="pill">BASE</span></div>
+  <div class="historyrow"><span><b>Week 2 · Build</b><div class="tiny muted">Add 1 rep per set where possible, keeping form clean.</div></span><span class="pill">BUILD</span></div>
+  <div class="historyrow"><span><b>Week 3 · Progress</b><div class="tiny muted">Reach the upper end of ranges; add a little backpack load only if ready.</div></span><span class="pill">PROGRESS</span></div>
+  <p class="tiny muted">This is a starter block, not a promise of a dramatic physical transformation in 21 days. Continue progressive training after it ends.</p>
+ </div>
+ <div class="card" style="margin-top:12px"><h2>Weekly schedule</h2><div class="historyrow"><span>Monday</span><b>Upper A</b></div><div class="historyrow"><span>Tuesday</span><b>Lower + core</b></div><div class="historyrow"><span>Wednesday</span><b>Active recovery</b></div><div class="historyrow"><span>Thursday</span><b>Upper B</b></div><div class="historyrow"><span>Friday</span><b>Recovery</b></div><div class="historyrow"><span>Saturday</span><b>Full body</b></div><div class="historyrow"><span>Sunday</span><b>Rest</b></div></div>
+ <div class="card" style="margin-top:12px"><h2>Technique & safety</h2><ul class="tiny muted" style="padding-left:18px;line-height:1.8"><li>Warm up 5–8 minutes: brisk marching, arm circles, hip hinges and easy practice reps.</li><li>Most sets should finish with 1–3 reps in reserve. Failure on every set is unnecessary.</li><li>Rest 90–150 seconds for hard sets; take longer if breathing or technique has not recovered.</li><li>Progress only when you can complete the top of the rep range with controlled form.</li><li>Use a closed, secure backpack. Do not use unstable objects as weights.</li><li>Stop for sharp pain, dizziness, chest pain or unusual shortness of breath. Seek medical advice for persistent symptoms.</li><li>Sleep around 7–9 hours and keep at least one full rest day.</li></ul></div>
+ <div class="card" style="margin-top:12px"><h2>Realistic expectations</h2><p class="tiny muted">In 2–3 weeks, you may notice better technique, more repetitions, improved work capacity and a more consistent routine. Visible muscle growth and meaningful weight gain take longer. Track trends over months, not day-to-day appearance.</p></div>
+</section>
+</div>
+
+<div class="bottomnav"><div class="inner">
+ <button class="navitem active" data-view="home"><span>⌂</span>Home</button>
+ <button class="navitem" data-view="workout"><span>▣</span>Train</button>
+ <button class="navitem" data-view="nutrition"><span>◒</span>Food</button>
+ <button class="navitem" data-view="progress"><span>↗</span>Progress</button>
+ <button class="navitem" data-view="learn"><span>☰</span>Guide</button>
+</div></div>
+
+<div class="modal" id="settingsModal"><div class="modalbox">
+ <div class="close-row"><h2>Profile & settings</h2><button class="iconbtn" id="closeSettings">✕</button></div>
+ <p class="tiny muted">Change starting details to keep targets relevant.</p>
+ <div class="inline-fields">
+  <div class="field"><label for="profileWeight">Current weight (kg)</label><input id="profileWeight" type="number" min="30" max="200" step=".1"></div>
+  <div class="field"><label for="profileGoal">Goal weight (kg)</label><input id="profileGoal" type="number" min="30" max="250" step=".1"></div>
+ </div>
+ <div class="inline-fields">
+  <div class="field"><label for="profilePushups">Current clean push-ups</label><input id="profilePushups" type="number" min="0" max="100"></div>
+  <div class="field"><label for="profileStart">Plan start date</label><input id="profileStart" type="date"></div>
+ </div>
+ <button class="btn primary" id="saveSettings" style="width:100%">Save settings</button>
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+ <button class="btn danger" id="resetAll" style="width:100%">Reset all app data</button>
+ <p class="tiny muted">Reset permanently clears local progress on this browser. Export a backup first if needed.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
